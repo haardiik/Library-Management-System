@@ -18,11 +18,24 @@ def save_books():
 
 
 def add_book():
-    title = input("Enter book title: ")
-    author = input("Enter author name: ")
-    book_id = max((book["id"] for book in books), default=0) + 1
-    books.append({"id": book_id, "title": title,
-                  "author": author, "issued": False})
+    title = input("Enter book title: ").strip()
+    author = input("Enter author name: ").strip()
+
+    if not title or not author:
+        print("Title and author cannot be empty.")
+        return
+
+    book_id = max(
+        (book["id"] for book in books), default=0
+    ) + 1
+
+    books.append({
+        "id": book_id,
+        "title": title,
+        "author": author,
+        "issued": False
+    })
+
     save_books()
     print("Book added successfully!")
 
